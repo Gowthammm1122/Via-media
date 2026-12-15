@@ -17,3 +17,47 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
+
+/* Subgrid alignment for equal-track capability cards */
+.capability-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .capability-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .capability-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.capability-card {
+  grid-row: span 3;
+  display: grid;
+  /* Fallback for browsers without subgrid */
+  grid-template-rows: auto auto 1fr;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+}
+
+/* Container-aware featured case study card */
+.featured-case-wrapper {
+  container: featured-case / inline-size;
+}
+
+.featured-case-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@container featured-case (inline-size > 760px) {
+  .featured-case-inner {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
