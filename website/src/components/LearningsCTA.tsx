@@ -33,7 +33,9 @@ export default function LearningsCTA({
           {/* Main Statement with highlight */}
           <h2 className="text-zinc-900 text-[32px] sm:text-[48px] lg:text-[72px] font-normal leading-[42px] sm:leading-[60px] lg:leading-[80px]">
             <span>{mainText}</span>
-            <span className="text-white">{highlightText}</span>
+            {highlightText ? (
+              <span className="text-white">{highlightText}</span>
+            ) : null}
           </h2>
         </div>
       </div>

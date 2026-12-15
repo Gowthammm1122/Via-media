@@ -14,7 +14,7 @@ export interface ProjectCaseStudy {
   heroImage: string;
   problemSection?: {
     heading: string;
-    subheading: string;
+    subheading?: string;
     cards: Array<{
       tag: string;
       title: string;
@@ -23,6 +23,9 @@ export interface ProjectCaseStudy {
   };
   gallerySection?: {
     heading: string;
+    subheading?: string;
+    bottomHeading?: string;
+    bottomSubheading?: string;
     images: {
       topLarge: string;
       middleLeft: string;
@@ -126,6 +129,28 @@ export interface ProjectCaseStudy {
     row2Left: string;
     row2Right: string;
   };
+  theioxSection?: {
+    section1: {
+      title: string;
+      description: string;
+      banner: string;
+    };
+    section2: {
+      title: string;
+      description: string;
+      rowLeft: string;
+      rowRight: string;
+      bottomBanner: string;
+    };
+    section3: {
+      title: string;
+      description: string;
+      topLeft: string;
+      topRight: string;
+      bottomLeft: string;
+      bottomRight: string;
+    };
+  };
   learningsCTA?: {
     badge?: string;
     mainText?: string;
@@ -138,54 +163,139 @@ export interface ProjectCaseStudy {
 }
 
 export const projectsData: Record<string, ProjectCaseStudy> = {
+  theiox: {
+    slug: "theiox",
+    title: "Theiox",
+    tagline: "THEIOX",
+    titlePrefix: "Simplifying intelligence for smarter energy decisions.",
+    titleHighlight: "",
+    description:
+      "Theiox brings energy management and predictive AI together. Our task was to make sophisticated technology understandable to the people evaluating its business value.",
+    meta: {
+      client: "Theiox",
+      category: "Energy management / predictive AI",
+      engagement: "Brand identity, communication strategy and design",
+      execution: "Viamedia",
+    },
+    heroImage: "/projects/theiox/1.webp",
+    problemSection: {
+      heading: "The problem was not intelligence. It was translation.",
+      cards: [
+        {
+          tag: "01",
+          title: "Too much to explain",
+          description: "AI, IoT and analytics needed a coherent story.",
+        },
+        {
+          tag: "02",
+          title: "High proof threshold",
+          description: "Technical credibility had to remain intact.",
+        },
+        {
+          tag: "03",
+          title: "Value had to land fast",
+          description:
+            "Operational relevance needed to be immediately apparent.",
+        },
+      ],
+    },
+    theioxSection: {
+      section1: {
+        title: "Technical without becoming cold.",
+        description:
+          "An identity that balances technological precision with accessibility.",
+        banner: "/projects/theiox/2.webp",
+      },
+      section2: {
+        title: "The product story became a decision story.",
+        description:
+          "Communication connects capabilities to energy efficiency, visibility and action.",
+        rowLeft: "/projects/theiox/3.webp",
+        rowRight: "/projects/theiox/4.webp",
+        bottomBanner: "/projects/theiox/5.webp",
+      },
+      section3: {
+        title: "A website built to reduce interpretation cost.",
+        description:
+          "The digital narrative helps buyers understand what the platform does and why it matters.",
+        topLeft: "/projects/theiox/6.webp",
+        topRight: "/projects/theiox/7.webp",
+        bottomLeft: "/projects/theiox/8.webp",
+        bottomRight: "/projects/theiox/9.webp",
+      },
+    },
+    learningsCTA: {
+      badge: "KEY TAKEAWAY",
+      mainText:
+        "In complex B2B categories, the job of brand is not to make the technology look intelligent. It is to make the decision feel simpler.",
+      highlightText: "",
+      bannerSubheading: "Frame the decision.",
+      bannerHeading: "Then build what proves it.",
+      ctaText: "Start a conversation",
+      ctaHref: "/contact",
+    },
+  },
   fiore: {
     slug: "fiore",
     title: "Fiore — Beautiful Living",
-    tagline: "Industrial Retail · Living Space",
-    titlePrefix: "Fiore embodies the philosophy of transforming spaces into",
-    titleHighlight: "havens of beauty and intention.",
+    tagline: "FIORE",
+    titlePrefix: "Making beautiful living a more considered choice.",
+    titleHighlight: "",
     description:
-      'We were tasked with creating a distinct brand identity and communication strategy that would help Fiore articulate its vision of "Beautiful Living" through compelling narratives, elegant design, and thoughtful messaging.',
+      "Fiore brings modular kitchens and wardrobes into the everyday experience of home. We developed a brand expression that connects practical design with personal aspiration.",
     meta: {
       client: "Fiore",
-      category: "Branding + Communication",
-      engagement: "Strategy Identity Sales Web",
+      category: "Interiors",
+      engagement: "Brand identity, communication-design",
       execution: "Viamedia",
     },
     heroImage: "/projects/fiore/fiore 1.webp",
     problemSection: {
-      heading: "The problem was not intelligence. It was translation.",
-      subheading:
-        "Theiox combined energy management with predictive AI — a proposition with strong technical depth, but one that risked becoming abstract for business buyers.",
+      heading: "The challenge was not the range. It was the relationship to everyday life.",
       cards: [
         {
-          tag: "COMPLEXITY",
-          title: "Too much to explain",
+          tag: "01",
+          title: "Beyond the product",
           description:
-            "AI, energy intelligence, analytics and optimisation can quickly become a feature stack instead of a business case.",
+            "Kitchens and wardrobes needed a shared narrative.",
         },
         {
-          tag: "TRUST",
-          title: "High proof threshold",
+          tag: "02",
+          title: "Utility meets aspiration",
           description:
-            "Enterprise energy decisions require clarity, confidence and a professional system across every touchpoint.",
+            "Function and beauty had to belong together.",
         },
         {
-          tag: "RELEVANCE",
-          title: "Value had to land fast",
+          tag: "03",
+          title: "A coherent expression",
           description:
-            "The story needed to move from technical capability to better decisions, lower friction and clearer operational value.",
+            "Every touchpoint needed to feel like the same brand.",
         },
       ],
     },
     gallerySection: {
-      heading: "Technical without becoming cold.",
+      heading: "An identity with room for individuality.",
+      subheading:
+        "The visual language gives the interior-living proposition a distinct expression.",
+      bottomHeading: "From materials to moments.",
+      bottomSubheading:
+        "The brochure places finishes and functionality within the context of living.",
       images: {
         topLarge: "/projects/fiore/fiore 2.webp",
         middleLeft: "/projects/fiore/fiore 3.webp",
         middleRight: "/projects/fiore/fiore 4.webp",
         bottomLarge: "/projects/fiore/fiore 6.webp",
       },
+    },
+    learningsCTA: {
+      badge: "KEY TAKEAWAY",
+      mainText:
+        "In interiors, the value of a product is understood through the life it makes possible.",
+      highlightText: "",
+      bannerSubheading: "Start with the way people live.",
+      bannerHeading: "Design what belongs there.",
+      ctaText: "Start a conversation",
+      ctaHref: "/contact",
     },
   },
   sagehill: {

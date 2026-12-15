@@ -56,9 +56,11 @@ export default async function WorkDetailPage({ params }: PageProps) {
             <h2 className="text-neutral-900 text-[26px] sm:text-[34px] md:text-[38px] lg:text-[48px] font-normal leading-[32px] sm:leading-[40px] md:leading-[44px] lg:leading-[48px]">
               {project.problemSection.heading}
             </h2>
-            <p className="w-full max-w-[850px] text-zinc-900 text-[15px] sm:text-[17px] md:text-[18px] lg:text-[20px] font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-[32px] mt-[16px] sm:mt-[20px]">
-              {project.problemSection.subheading}
-            </p>
+            {project.problemSection.subheading && (
+              <p className="w-full max-w-[850px] text-zinc-900 text-[15px] sm:text-[17px] md:text-[18px] lg:text-[20px] font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-[32px] mt-[16px] sm:mt-[20px]">
+                {project.problemSection.subheading}
+              </p>
+            )}
           </div>
 
           {/* 3 Pillars Grid: 1 col on mobile, 2 cols on tablet, 3 cols on desktop (max-w 492px, 20px gap) */}
@@ -92,10 +94,17 @@ export default async function WorkDetailPage({ params }: PageProps) {
       {/* Case Study Image Gallery Showcase Section */}
       {project.gallerySection && (
         <section className="w-full max-w-[1720px] mx-auto pb-[80px] sm:pb-[140px] flex flex-col items-start gap-[28px]">
-          {/* Section Heading */}
-          <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
-            {project.gallerySection.heading}
-          </h2>
+          {/* Section Heading & Optional Subheading */}
+          <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+            <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+              {project.gallerySection.heading}
+            </h2>
+            {project.gallerySection.subheading && (
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.gallerySection.subheading}
+              </p>
+            )}
+          </div>
 
           {/* Images Grid Stack */}
           <div className="w-full flex flex-col justify-start items-start gap-[24px]">
@@ -125,6 +134,22 @@ export default async function WorkDetailPage({ params }: PageProps) {
                 />
               </div>
             </div>
+
+            {/* Optional Bottom Section Heading & Subheading */}
+            {(project.gallerySection.bottomHeading || project.gallerySection.bottomSubheading) && (
+              <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px] mt-[32px] sm:mt-[56px]">
+                {project.gallerySection.bottomHeading && (
+                  <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                    {project.gallerySection.bottomHeading}
+                  </h2>
+                )}
+                {project.gallerySection.bottomSubheading && (
+                  <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                    {project.gallerySection.bottomSubheading}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Bottom Full-width Hero Banner: 1720x850 */}
             <div className="w-full overflow-hidden bg-neutral-100 rounded-[2px]">
@@ -702,6 +727,113 @@ export default async function WorkDetailPage({ params }: PageProps) {
                 src={project.mangoSection.row2Right}
                 alt={`${project.title} showcase 6`}
               />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Theiox Custom Showcase Section */}
+      {project.theioxSection && (
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[112px]">
+          {/* Subsection 1: Technical without becoming cold. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.theioxSection.section1.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.theioxSection.section1.description}
+              </p>
+            </div>
+            <div className="w-full overflow-hidden bg-neutral-100">
+              <img
+                src={project.theioxSection.section1.banner}
+                alt={`${project.title} brand identity showcase`}
+                className="w-full h-[360px] sm:h-[560px] lg:h-[850px] object-cover object-center"
+              />
+            </div>
+          </div>
+
+          {/* Subsection 2: The product story became a decision story. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.theioxSection.section2.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.theioxSection.section2.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px]">
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.theioxSection.section2.rowLeft}
+                    alt={`${project.title} communication left`}
+                    className="w-full h-[320px] sm:h-[480px] lg:h-[694px] object-cover object-center"
+                  />
+                </div>
+                <div className="w-full overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.theioxSection.section2.rowRight}
+                    alt={`${project.title} communication right`}
+                    className="w-full h-[320px] sm:h-[480px] lg:h-[694px] object-cover object-center"
+                  />
+                </div>
+              </div>
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.theioxSection.section2.bottomBanner}
+                  alt={`${project.title} brochure spread`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[850px] object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 3: A website built to reduce interpretation cost. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.theioxSection.section3.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.theioxSection.section3.description}
+              </p>
+            </div>
+            <div className="w-full bg-stone-200 px-6 sm:px-12 lg:px-[128px] py-10 sm:py-16 lg:py-[108px] flex flex-col gap-8 lg:gap-[52px]">
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-[50px]">
+                <div className="w-full aspect-[707/1142] overflow-hidden bg-white">
+                  <img
+                    src={project.theioxSection.section3.topLeft}
+                    alt={`${project.title} website page 1`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="w-full aspect-[707/1142] overflow-hidden bg-white">
+                  <img
+                    src={project.theioxSection.section3.topRight}
+                    alt={`${project.title} website page 2`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-[50px]">
+                <div className="w-full aspect-[707/990] overflow-hidden bg-white">
+                  <img
+                    src={project.theioxSection.section3.bottomLeft}
+                    alt={`${project.title} website page 3`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="w-full aspect-[707/990] overflow-hidden bg-white">
+                  <img
+                    src={project.theioxSection.section3.bottomRight}
+                    alt={`${project.title} website page 4`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>

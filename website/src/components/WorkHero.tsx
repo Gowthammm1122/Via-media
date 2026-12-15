@@ -46,8 +46,13 @@ export default function WorkHero({
 
             {/* Title: 72px / 90px leading */}
             <h1 className="max-w-[1000px] text-zinc-900 text-[36px] sm:text-[54px] lg:text-[80px] font-normal leading-[44px] sm:leading-[64px] lg:leading-[90px] tracking-normal">
-              <span>{titlePrefix} </span>
-              <span className="text-[#2ABCFF]">{titleHighlight}</span>
+              <span>{titlePrefix}</span>
+              {titleHighlight ? (
+                <>
+                  {" "}
+                  <span className="text-[#2ABCFF]">{titleHighlight}</span>
+                </>
+              ) : null}
             </h1>
           </div>
 
