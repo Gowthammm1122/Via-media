@@ -27,14 +27,19 @@ export default function WorkHero({
   heroImage,
   heroImageAlt = "Project Hero Showcase",
 }: WorkHeroProps) {
+  const normalizedHeroImage =
+    heroImage.startsWith("/") || heroImage.startsWith("http")
+      ? heroImage
+      : `/${heroImage}`;
+
   return (
-    <section className="w-full max-w-[1720px] mx-auto pt-[48px] sm:pt-[64px] lg:pt-[96px] pb-[64px] lg:pb-[96px]">
+    <section className="w-full max-w-[1720px] mx-auto pt-[48px] sm:pt-[64px] lg:pt-[96px] pb-[40px] lg:pb-[48px]">
       
       {/* Top Header Section */}
-      <div className="flex flex-col gap-[110px] items-start w-full">
+      <div className="flex flex-col gap-[48px] sm:gap-[72px] lg:gap-[110px] items-start w-full">
         
         {/* Main Text Content: max-w-[1140px] */}
-        <div className="w-full max-w-[1140px] flex flex-col gap-[48px] items-start">
+        <div className="w-full max-w-[1140px] flex flex-col gap-[24px] sm:gap-[32px] items-start">
           
           {/* Tagline + Main Title: gap-[5px] */}
           <div className="w-full flex flex-col gap-[5px] items-start">
@@ -45,7 +50,7 @@ export default function WorkHero({
             )}
 
             {/* Title: 72px / 90px leading */}
-            <h1 className="max-w-[1000px] text-zinc-900 text-[36px] sm:text-[54px] lg:text-[80px] font-normal leading-[44px] sm:leading-[64px] lg:leading-[90px] tracking-normal">
+            <h1 className="max-w-[1140px] text-zinc-900 text-[36px] sm:text-[52px] lg:text-[72px] font-normal leading-[44px] sm:leading-[62px] lg:leading-[90px] tracking-normal">
               <span>{titlePrefix}</span>
               {titleHighlight ? (
                 <>
@@ -56,8 +61,8 @@ export default function WorkHero({
             </h1>
           </div>
 
-          {/* Description Paragraph: max-w-[1094px], 30px font, 36px leading */}
-          <p className="w-full max-w-[1094px] text-zinc-900 text-[18px] sm:text-[24px] lg:text-[30px] font-normal leading-[28px] sm:leading-[34px] lg:leading-[36px]">
+          {/* Description Paragraph: max-w-[1140px], 30px font, 36px leading */}
+          <p className="w-full max-w-[1140px] text-zinc-900 text-[18px] sm:text-[24px] lg:text-[30px] font-normal leading-[28px] sm:leading-[34px] lg:leading-[36px]">
             {description}
           </p>
 
@@ -65,10 +70,10 @@ export default function WorkHero({
 
         {/* Metadata Info Bar: 128px height, bg-[#F5F4F0] (stone-100), 3px white dividers */}
         <div className="w-full bg-[#F5F4F0] border border-[#E5E5E5] relative overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 divide-y sm:divide-y-0 lg:divide-y-0 lg:divide-x-[3px] divide-white items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[325fr_523fr_518fr_354fr] divide-y sm:divide-y-0 lg:divide-y-0 lg:divide-x-[3px] divide-white items-stretch">
             
-            {/* Column 1: Client (~325px / lg:col-span-3) */}
-            <div className="lg:col-span-3 min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
+            {/* Column 1: Client */}
+            <div className="min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
               <span className="text-zinc-500 text-[16px] leading-[32px] font-normal">
                 Client
               </span>
@@ -77,8 +82,8 @@ export default function WorkHero({
               </span>
             </div>
 
-            {/* Column 2: Category (lg:col-span-3) */}
-            <div className="lg:col-span-3 min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
+            {/* Column 2: Category */}
+            <div className="min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
               <span className="text-zinc-500 text-[16px] leading-[32px] font-normal">
                 Category
               </span>
@@ -87,8 +92,8 @@ export default function WorkHero({
               </span>
             </div>
 
-            {/* Column 3: Engagement (lg:col-span-4) */}
-            <div className="lg:col-span-4 min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
+            {/* Column 3: Engagement */}
+            <div className="min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
               <span className="text-zinc-500 text-[16px] leading-[32px] font-normal">
                 Engagement
               </span>
@@ -97,8 +102,8 @@ export default function WorkHero({
               </span>
             </div>
 
-            {/* Column 4: Execution (lg:col-span-2) */}
-            <div className="lg:col-span-2 min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
+            {/* Column 4: Execution */}
+            <div className="min-h-[128px] py-[26px] px-[26px] flex flex-col justify-center gap-[6px]">
               <span className="text-zinc-500 text-[16px] leading-[32px] font-normal">
                 Execution
               </span>
@@ -112,10 +117,10 @@ export default function WorkHero({
 
       </div>
 
-      {/* Hero Showcase Image: 1720px width, 918px height (aspect-[1720/918]) */}
-      <div className="mt-[48px] lg:mt-[96px] w-full max-w-[1720px] h-[340px] sm:h-[540px] lg:h-[918px] relative overflow-hidden bg-zinc-100">
+      {/* Hero Showcase Image: 1720px width, 918px height */}
+      <div className="mt-[48px] lg:mt-[88px] w-full max-w-[1720px] h-[340px] sm:h-[540px] lg:h-[918px] relative overflow-hidden bg-zinc-100">
         <Image
-          src={heroImage}
+          src={normalizedHeroImage}
           alt={heroImageAlt}
           fill
           priority

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import WorkHero from "@/components/WorkHero";
+import ProblemSection from "@/components/ProblemSection";
 import LearningsCTA from "@/components/LearningsCTA";
 import MoreWorks from "@/components/MoreWorks";
 import { projectsData } from "@/data/workProjects";
@@ -47,48 +48,13 @@ export default async function WorkDetailPage({ params }: PageProps) {
         heroImageAlt={project.title}
       />
 
-      {/* Case Study Specific Section: Problem & Pillars (Responsive on Mobile, Tablet, Laptop, Desktop) */}
+      {/* Reusable Problem & Pillars Section */}
       {project.problemSection && (
-        <section className="w-full max-w-[1720px] mx-auto pt-[40px] sm:pt-[60px] lg:pt-[80px] pb-[60px] sm:pb-[90px] lg:pb-[120px]">
-          
-          {/* Section Heading & Subheading: max-w-[1285px] */}
-          <div className="w-full max-w-[1285px] flex flex-col items-start">
-            <h2 className="text-neutral-900 text-[26px] sm:text-[34px] md:text-[38px] lg:text-[48px] font-normal leading-[32px] sm:leading-[40px] md:leading-[44px] lg:leading-[48px]">
-              {project.problemSection.heading}
-            </h2>
-            {project.problemSection.subheading && (
-              <p className="w-full max-w-[850px] text-zinc-900 text-[15px] sm:text-[17px] md:text-[18px] lg:text-[20px] font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-[32px] mt-[16px] sm:mt-[20px]">
-                {project.problemSection.subheading}
-              </p>
-            )}
-          </div>
-
-          {/* 3 Pillars Grid: 1 col on mobile, 2 cols on tablet, 3 cols on desktop (max-w 492px, 20px gap) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px] w-full mt-[36px] sm:mt-[48px] lg:mt-[60px]">
-            {project.problemSection.cards.map((card, idx) => (
-              <div
-                key={idx}
-                className="w-full min-h-[240px] sm:min-h-[288px] p-[24px] sm:px-[28px] sm:py-[32px] lg:px-[32px] lg:pt-[40px] lg:pb-[36px] bg-white border border-zinc-300 flex flex-col justify-start"
-              >
-                {/* Tag */}
-                <span className="text-zinc-500 text-[14px] sm:text-[16px] leading-[24px] sm:leading-[32px] font-normal tracking-wide uppercase">
-                  {card.tag}
-                </span>
-
-                {/* Card Title */}
-                <h3 className="text-zinc-900 text-[20px] sm:text-[24px] md:text-[26px] lg:text-[30px] font-normal leading-[28px] sm:leading-[34px] md:leading-[38px] lg:leading-[48px] mt-[4px]">
-                  {card.title}
-                </h3>
-
-                {/* Card Description */}
-                <p className="text-neutral-600 text-[15px] sm:text-[17px] md:text-[18px] lg:text-[20px] font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-[32px] mt-[10px] sm:mt-[12px]">
-                  {card.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-        </section>
+        <ProblemSection
+          heading={project.problemSection.heading}
+          subheading={project.problemSection.subheading}
+          cards={project.problemSection.cards}
+        />
       )}
 
       {/* Case Study Image Gallery Showcase Section */}
@@ -216,6 +182,23 @@ export default async function WorkDetailPage({ params }: PageProps) {
                     />
                   </div>
                 </div>
+
+                {/* Optional Middle Heading & Description */}
+                {(project.showcaseBlocks.section1.middleTitle ||
+                  project.showcaseBlocks.section1.middleDescription) && (
+                  <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-[16px] sm:gap-[20px] mt-[36px] sm:mt-[56px] lg:mt-[76px] mb-[8px] sm:mb-[16px]">
+                    {project.showcaseBlocks.section1.middleTitle && (
+                      <h2 className="w-full text-neutral-900 text-[28px] sm:text-[34px] lg:text-4xl font-normal leading-[36px] sm:leading-[42px] lg:leading-[48px]">
+                        {project.showcaseBlocks.section1.middleTitle}
+                      </h2>
+                    )}
+                    {project.showcaseBlocks.section1.middleDescription && (
+                      <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                        {project.showcaseBlocks.section1.middleDescription}
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {/* 4. Full-width Banner 3 */}
                 <div className="w-full overflow-hidden bg-neutral-100">
@@ -374,6 +357,23 @@ export default async function WorkDetailPage({ params }: PageProps) {
                   </div>
                 </div>
 
+                {/* Optional Section 2 Heading & Description */}
+                {(project.aspirationSection.section2Title ||
+                  project.aspirationSection.section2Description) && (
+                  <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5 pt-[24px] sm:pt-[40px]">
+                    {project.aspirationSection.section2Title && (
+                      <h2 className="self-stretch text-neutral-900 text-[24px] sm:text-[30px] md:text-[34px] lg:text-4xl font-normal leading-[32px] sm:leading-[38px] md:leading-[42px] lg:leading-[48px]">
+                        {project.aspirationSection.section2Title}
+                      </h2>
+                    )}
+                    {project.aspirationSection.section2Description && (
+                      <p className="self-stretch text-zinc-900 text-[15px] sm:text-[17px] md:text-[18px] lg:text-xl font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-8">
+                        {project.aspirationSection.section2Description}
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 {/* 2 Rows of 2 side-by-side Images (850x574) */}
                 <div className="self-stretch flex flex-col justify-start items-start gap-5">
                   <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -412,6 +412,23 @@ export default async function WorkDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
+              {/* Optional Section 3 Heading & Description */}
+              {(project.aspirationSection.section3Title ||
+                project.aspirationSection.section3Description) && (
+                <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5 pt-[24px] sm:pt-[40px]">
+                  {project.aspirationSection.section3Title && (
+                    <h2 className="self-stretch text-neutral-900 text-[24px] sm:text-[30px] md:text-[34px] lg:text-4xl font-normal leading-[32px] sm:leading-[38px] md:leading-[42px] lg:leading-[48px]">
+                      {project.aspirationSection.section3Title}
+                    </h2>
+                  )}
+                  {project.aspirationSection.section3Description && (
+                    <p className="self-stretch text-zinc-900 text-[15px] sm:text-[17px] md:text-[18px] lg:text-xl font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-8">
+                      {project.aspirationSection.section3Description}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Banner 3 */}
               <div className="w-full overflow-hidden bg-neutral-100">
                 <img
@@ -446,6 +463,21 @@ export default async function WorkDetailPage({ params }: PageProps) {
       {/* GD Car Museum Custom Showcase Section */}
       {project.carMuseumSection && (
         <section className="w-full max-w-[1720px] mx-auto pt-[40px] sm:pt-[70px] lg:pt-[100px] pb-[60px] sm:pb-[90px] lg:pb-[140px] flex flex-col justify-start items-start gap-8 sm:gap-11">
+          {(project.carMuseumSection.section1Title ||
+            project.carMuseumSection.section1Description) && (
+            <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5">
+              {project.carMuseumSection.section1Title && (
+                <h2 className="self-stretch text-neutral-900 text-[24px] sm:text-[30px] md:text-[34px] lg:text-4xl font-normal leading-[32px] sm:leading-[38px] md:leading-[42px] lg:leading-[48px]">
+                  {project.carMuseumSection.section1Title}
+                </h2>
+              )}
+              {project.carMuseumSection.section1Description && (
+                <p className="self-stretch text-zinc-900 text-[15px] sm:text-[17px] md:text-[18px] lg:text-xl font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-8">
+                  {project.carMuseumSection.section1Description}
+                </p>
+              )}
+            </div>
+          )}
           <div className="w-full flex flex-col justify-start items-start gap-5">
             {/* Top Full-width Banner */}
             <div className="w-full overflow-hidden bg-neutral-100">
@@ -496,6 +528,23 @@ export default async function WorkDetailPage({ params }: PageProps) {
             </div>
           </div>
 
+          {/* Optional Section 2 Heading & Description */}
+          {(project.carMuseumSection.section2Title ||
+            project.carMuseumSection.section2Description) && (
+            <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5 pt-[16px] sm:pt-[32px]">
+              {project.carMuseumSection.section2Title && (
+                <h2 className="self-stretch text-neutral-900 text-[24px] sm:text-[30px] md:text-[34px] lg:text-4xl font-normal leading-[32px] sm:leading-[38px] md:leading-[42px] lg:leading-[48px]">
+                  {project.carMuseumSection.section2Title}
+                </h2>
+              )}
+              {project.carMuseumSection.section2Description && (
+                <p className="self-stretch text-zinc-900 text-[15px] sm:text-[17px] md:text-[18px] lg:text-xl font-normal leading-[24px] sm:leading-[28px] md:leading-[30px] lg:leading-8">
+                  {project.carMuseumSection.section2Description}
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Bottom Full-width Banner */}
           <div className="w-full overflow-hidden bg-neutral-100">
             <img
@@ -510,11 +559,18 @@ export default async function WorkDetailPage({ params }: PageProps) {
       {/* Abode Custom Showcase Section (Exact layout provided by user) */}
       {project.abodeSection && (
         <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-16 sm:gap-24 lg:gap-36 pb-[80px] sm:pb-[140px]">
-          {/* Block 1: Technical without becoming cold. */}
+          {/* Block 1: A narrative grounded in living. */}
           <div className="self-stretch flex flex-col justify-start items-start gap-5 sm:gap-7">
-            <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight sm:leading-[40px] lg:leading-[48px]">
-              {project.abodeSection.section1.title}
-            </h2>
+            <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5">
+              <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight sm:leading-[40px] lg:leading-[48px]">
+                {project.abodeSection.section1.title}
+              </h2>
+              {project.abodeSection.section1.description && (
+                <p className="self-stretch justify-start text-zinc-900 text-base sm:text-lg lg:text-xl font-normal leading-relaxed sm:leading-8">
+                  {project.abodeSection.section1.description}
+                </p>
+              )}
+            </div>
             <div className="self-stretch flex flex-col justify-start items-start gap-3.5">
               <div className="self-stretch flex flex-col justify-start items-start gap-3">
                 <img
@@ -567,6 +623,21 @@ export default async function WorkDetailPage({ params }: PageProps) {
         <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-16 sm:gap-20 lg:gap-28 pb-[80px] sm:pb-[140px]">
           {/* Section 1 */}
           <div className="self-stretch flex flex-col justify-start items-start gap-5">
+            {(project.vanguardSection.section1.title ||
+              project.vanguardSection.section1.description) && (
+              <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5 mb-2">
+                {project.vanguardSection.section1.title && (
+                  <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight sm:leading-[40px] lg:leading-[48px]">
+                    {project.vanguardSection.section1.title}
+                  </h2>
+                )}
+                {project.vanguardSection.section1.description && (
+                  <p className="self-stretch justify-start text-zinc-900 text-base sm:text-lg lg:text-xl font-normal leading-relaxed sm:leading-8">
+                    {project.vanguardSection.section1.description}
+                  </p>
+                )}
+              </div>
+            )}
             <div className="self-stretch flex flex-col justify-start items-start gap-6">
               <div className="self-stretch flex flex-col justify-start items-start gap-6">
                 <img
@@ -618,10 +689,10 @@ export default async function WorkDetailPage({ params }: PageProps) {
           {/* Section 2: Making Energy */}
           <div className="self-stretch flex flex-col justify-start items-start gap-12 sm:gap-16 lg:gap-20">
             <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5">
-              <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal font-['Suisse_Intl_Trial',sans-serif] leading-tight sm:leading-[40px] lg:leading-[48px]">
+              <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight sm:leading-[40px] lg:leading-[48px]">
                 {project.vanguardSection.section2.title}
               </h2>
-              <p className="self-stretch justify-start text-zinc-900 text-base sm:text-lg lg:text-xl font-normal font-['Suisse_Intl',sans-serif] leading-relaxed sm:leading-8">
+              <p className="self-stretch justify-start text-zinc-900 text-base sm:text-lg lg:text-xl font-normal leading-relaxed sm:leading-8">
                 {project.vanguardSection.section2.description}
               </p>
             </div>
@@ -650,6 +721,21 @@ export default async function WorkDetailPage({ params }: PageProps) {
                     </div>
                   </div>
                 </div>
+                {(project.vanguardSection.section2.middleTitle ||
+                  project.vanguardSection.section2.middleDescription) && (
+                  <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5 pt-6 sm:pt-10">
+                    {project.vanguardSection.section2.middleTitle && (
+                      <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight sm:leading-[40px] lg:leading-[48px]">
+                        {project.vanguardSection.section2.middleTitle}
+                      </h2>
+                    )}
+                    {project.vanguardSection.section2.middleDescription && (
+                      <p className="self-stretch justify-start text-zinc-900 text-base sm:text-lg lg:text-xl font-normal leading-relaxed sm:leading-8">
+                        {project.vanguardSection.section2.middleDescription}
+                      </p>
+                    )}
+                  </div>
+                )}
                 <img
                   className="self-stretch w-full h-auto object-cover object-center"
                   src={project.vanguardSection.section2.banner2}
@@ -679,7 +765,22 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Mango Custom Showcase Section */}
       {project.mangoSection && (
-        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-3.5 pb-[80px] sm:pb-[140px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-6 pb-[80px] sm:pb-[140px]">
+          {(project.mangoSection.section1Title ||
+            project.mangoSection.section1Description) && (
+            <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5">
+              {project.mangoSection.section1Title && (
+                <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight sm:leading-[40px] lg:leading-[48px]">
+                  {project.mangoSection.section1Title}
+                </h2>
+              )}
+              {project.mangoSection.section1Description && (
+                <p className="self-stretch justify-start text-zinc-900 text-base sm:text-lg lg:text-xl font-normal leading-relaxed sm:leading-8">
+                  {project.mangoSection.section1Description}
+                </p>
+              )}
+            </div>
+          )}
           {/* Top Block: Banner + Row 1 (850x511) + Banner 2 (1720x984) */}
           <div className="self-stretch flex flex-col justify-start items-start gap-5">
             <div className="self-stretch flex flex-col justify-start items-start gap-3">
@@ -711,6 +812,22 @@ export default async function WorkDetailPage({ params }: PageProps) {
               alt={`${project.title} showcase 4`}
             />
           </div>
+
+          {(project.mangoSection.section2Title ||
+            project.mangoSection.section2Description) && (
+            <div className="w-full max-w-[1140px] flex flex-col justify-start items-start gap-4 sm:gap-5 pt-6 sm:pt-10">
+              {project.mangoSection.section2Title && (
+                <h2 className="self-stretch justify-center text-neutral-900 text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight sm:leading-[40px] lg:leading-[48px]">
+                  {project.mangoSection.section2Title}
+                </h2>
+              )}
+              {project.mangoSection.section2Description && (
+                <p className="self-stretch justify-start text-zinc-900 text-base sm:text-lg lg:text-xl font-normal leading-relaxed sm:leading-8">
+                  {project.mangoSection.section2Description}
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Bottom Block: Row 2 (850x574) */}
           <div className="self-stretch grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -833,6 +950,579 @@ export default async function WorkDetailPage({ params }: PageProps) {
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Kavin Custom Showcase Section */}
+      {project.kavinSection && (
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+          {/* Subsection 1: Energy made visible. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.kavinSection.section1.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.kavinSection.section1.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[13px] sm:gap-[16px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.kavinSection.section1.banner1}
+                  alt={`${project.title} editorial showcase 1`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[938px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.kavinSection.section1.banner2}
+                  alt={`${project.title} editorial showcase 2`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[938px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.kavinSection.section1.banner3}
+                  alt={`${project.title} editorial showcase 3`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[938px] object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 2: A story across publications. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.kavinSection.section2.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.kavinSection.section2.description}
+              </p>
+            </div>
+            <div className="w-full overflow-hidden bg-neutral-100">
+              <img
+                src={project.kavinSection.section2.banner}
+                alt={`${project.title} publication spreads`}
+                className="w-full h-[400px] sm:h-[640px] lg:h-[1113px] object-cover object-center"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SNQS Custom Showcase Section */}
+      {project.snqsSection && (
+        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[80px] lg:pb-[96px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+          {/* Subsection 1: The product as a starting point. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.snqsSection.section1.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.snqsSection.section1.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px] sm:gap-[24px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.snqsSection.section1.banner1}
+                  alt={`${project.title} editorial showcase 1`}
+                  className="w-full h-[360px] sm:h-[580px] lg:h-[1116px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.snqsSection.section1.row1Left}
+                    alt={`${project.title} editorial detail 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.snqsSection.section1.row1Right}
+                    alt={`${project.title} editorial detail 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.snqsSection.section1.banner2}
+                  alt={`${project.title} editorial showcase 2`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1007px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.snqsSection.section1.row2Left}
+                    alt={`${project.title} editorial detail 3`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.snqsSection.section1.row2Right}
+                    alt={`${project.title} editorial detail 4`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 2: A broader institutional story. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.snqsSection.section2.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.snqsSection.section2.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px] sm:gap-[24px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.snqsSection.section2.banner}
+                  alt={`${project.title} institutional story banner`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1039px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.snqsSection.section2.rowLeft}
+                    alt={`${project.title} institutional detail 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.snqsSection.section2.rowRight}
+                    alt={`${project.title} institutional detail 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Suguna Custom Showcase Section */}
+      {project.sugunaSection && (
+        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[80px] lg:pb-[100px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+          {/* Subsection 1: A coherent digital expression. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.sugunaSection.section1.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.sugunaSection.section1.description}
+              </p>
+            </div>
+            <div className="w-full overflow-hidden bg-neutral-100">
+              <img
+                src={project.sugunaSection.section1.banner}
+                alt={`${project.title} responsive showcase`}
+                className="w-full h-[340px] sm:h-[540px] lg:h-[929px] object-cover object-center"
+              />
+            </div>
+          </div>
+
+          {/* Subsection 2: A website organised for exploration. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.sugunaSection.section2.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.sugunaSection.section2.description}
+              </p>
+            </div>
+            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+              {project.sugunaSection.section2.cards.map((cardImg, idx) => (
+                <div
+                  key={idx}
+                  className="w-full aspect-[850/837] bg-neutral-200 p-5 sm:p-8 lg:p-[48px] flex items-center justify-center overflow-hidden"
+                >
+                  <img
+                    src={cardImg}
+                    alt={`${project.title} page layout ${idx + 1}`}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Sankara Custom Showcase Section */}
+      {project.sankaraSection && (
+        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[80px] lg:pb-[100px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+          {/* Subsection 1: The person behind the programme. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.sankaraSection.section1.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.sankaraSection.section1.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px] sm:gap-[24px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.sankaraSection.section1.banner}
+                  alt={`${project.title} narrative showcase`}
+                  className="w-full h-[360px] sm:h-[580px] lg:h-[1116px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section1.rowLeft}
+                    alt={`${project.title} spread 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section1.rowRight}
+                    alt={`${project.title} spread 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 2: Numbers that tell a story. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.sankaraSection.section2.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.sankaraSection.section2.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px] sm:gap-[24px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.sankaraSection.section2.banner}
+                  alt={`${project.title} data charts showcase`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1007px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section2.rowLeft}
+                    alt={`${project.title} chart spread 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section2.rowRight}
+                    alt={`${project.title} chart spread 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 3: A publication built for understanding. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.sankaraSection.section3.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.sankaraSection.section3.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.sankaraSection.section3.banner}
+                  alt={`${project.title} editorial sequence banner`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1039px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section3.row1Left}
+                    alt={`${project.title} publication spread 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section3.row1Right}
+                    alt={`${project.title} publication spread 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section3.row2Left}
+                    alt={`${project.title} publication spread 3`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.sankaraSection.section3.row2Right}
+                    alt={`${project.title} publication spread 4`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Pallikoodam Pathways Custom Showcase Section */}
+      {project.pallikoodamSection && (
+        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[70px] lg:pb-[80px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+          {/* Subsection 1: A pathway rather than a prescription. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.pallikoodamSection.section1.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.pallikoodamSection.section1.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[16px] sm:gap-[20px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.pallikoodamSection.section1.banner1}
+                  alt={`${project.title} pathway overview 1`}
+                  className="w-full h-[360px] sm:h-[580px] lg:h-[1065px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.pallikoodamSection.section1.banner2}
+                  alt={`${project.title} pathway overview 2`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1007px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.pallikoodamSection.section1.rowLeft}
+                    alt={`${project.title} pathway spread 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.pallikoodamSection.section1.rowRight}
+                    alt={`${project.title} pathway spread 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 2: Making the programme tangible. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.pallikoodamSection.section2.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.pallikoodamSection.section2.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.pallikoodamSection.section2.banner}
+                  alt={`${project.title} editorial framework banner`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1039px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.pallikoodamSection.section2.row1Left}
+                    alt={`${project.title} programme spread 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.pallikoodamSection.section2.row1Right}
+                    alt={`${project.title} programme spread 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.pallikoodamSection.section2.row2Left}
+                    alt={`${project.title} programme spread 3`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.pallikoodamSection.section2.row2Right}
+                    alt={`${project.title} programme spread 4`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 3: A language for informed choices. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.pallikoodamSection.section3.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.pallikoodamSection.section3.description}
+              </p>
+            </div>
+            <div className="w-full overflow-hidden bg-neutral-100">
+              <img
+                src={project.pallikoodamSection.section3.banner}
+                alt={`${project.title} informed choices spread`}
+                className="w-full h-[360px] sm:h-[560px] lg:h-[1039px] object-cover object-center"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Luxe Custom Showcase Section */}
+      {project.luxeSection && (
+        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[70px] lg:pb-[80px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+          {/* Subsection 1: A residential story told through detail. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.luxeSection.section1.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.luxeSection.section1.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[16px] sm:gap-[20px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.luxeSection.section1.banner1}
+                  alt={`${project.title} residential detail 1`}
+                  className="w-full h-[360px] sm:h-[580px] lg:h-[1065px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.luxeSection.section1.banner2}
+                  alt={`${project.title} residential detail 2`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1007px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.luxeSection.section1.rowLeft}
+                    alt={`${project.title} interior spread 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.luxeSection.section1.rowRight}
+                    alt={`${project.title} interior spread 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 2: From individual spaces to a sense of place. */}
+          <div className="w-full flex flex-col items-start gap-[24px] sm:gap-[32px]">
+            <div className="w-full max-w-[1140px] flex flex-col items-start gap-[12px] sm:gap-[16px]">
+              <h2 className="w-full text-neutral-900 text-[28px] sm:text-[36px] font-normal leading-[36px] sm:leading-[48px]">
+                {project.luxeSection.section2.title}
+              </h2>
+              <p className="w-full text-zinc-900 text-[16px] sm:text-[18px] lg:text-xl font-normal leading-[26px] sm:leading-[30px] lg:leading-8">
+                {project.luxeSection.section2.description}
+              </p>
+            </div>
+            <div className="w-full flex flex-col items-start gap-[20px]">
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.luxeSection.section2.topBanner}
+                  alt={`${project.title} sense of place banner 1`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1039px] object-cover object-center"
+                />
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.luxeSection.section2.row1Left}
+                    alt={`${project.title} space spread 1`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.luxeSection.section2.row1Right}
+                    alt={`${project.title} space spread 2`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+              <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.luxeSection.section2.row2Left}
+                    alt={`${project.title} space spread 3`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="w-full aspect-[850/574] overflow-hidden bg-neutral-100">
+                  <img
+                    src={project.luxeSection.section2.row2Right}
+                    alt={`${project.title} space spread 4`}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+              <div className="w-full overflow-hidden bg-neutral-100">
+                <img
+                  src={project.luxeSection.section2.bottomBanner}
+                  alt={`${project.title} sense of place banner 2`}
+                  className="w-full h-[360px] sm:h-[560px] lg:h-[1039px] object-cover object-center"
+                />
               </div>
             </div>
           </div>
