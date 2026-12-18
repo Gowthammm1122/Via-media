@@ -35,6 +35,23 @@ export default async function WorkDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const hasShowcaseSection = Boolean(
+    project.gallerySection ||
+      project.showcaseBlocks ||
+      project.aspirationSection ||
+      project.carMuseumSection ||
+      project.abodeSection ||
+      project.vanguardSection ||
+      project.mangoSection ||
+      project.theioxSection ||
+      project.kavinSection ||
+      project.snqsSection ||
+      project.sugunaSection ||
+      project.sankaraSection ||
+      project.pallikoodamSection ||
+      project.luxeSection
+  );
+
   return (
     <div className="w-full">
       {/* Unified Common Hero & Problem Section */}
@@ -51,7 +68,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Case Study Image Gallery Showcase Section */}
       {project.gallerySection && (
-        <section className="w-full max-w-[1720px] mx-auto pb-[80px] sm:pb-[140px] flex flex-col items-start">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start">
           {/* Section Heading & Optional Subheading */}
           <WorkSectionHeader
             title={project.gallerySection.heading}
@@ -119,7 +136,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Multi-Section Rich Showcase Blocks (e.g. Sagehill Layout with 117px top gap and gap-28) */}
       {project.showcaseBlocks && (
-        <section className="w-full max-w-[1720px] mx-auto pt-[117px] pb-[80px] sm:pb-[140px] flex flex-col items-start gap-[72px] sm:gap-[112px]">
+        <section className="w-full max-w-[1720px] mx-auto pt-[117px] flex flex-col items-start gap-[72px] sm:gap-[112px]">
           {/* Showcase Section 1 */}
           {project.showcaseBlocks.section1 && (
             <div className="w-full flex flex-col justify-start items-start">
@@ -305,7 +322,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Aspirational Homes Custom Showcase Section (pt-[117px] on desktop with responsive mobile/tablet scaling) */}
       {project.aspirationSection && (
-        <section className="w-full max-w-[1720px] mx-auto pt-[40px] sm:pt-[70px] lg:pt-[117px] pb-[60px] sm:pb-[90px] lg:pb-[140px] flex flex-col justify-start items-start">
+        <section className="w-full max-w-[1720px] mx-auto pt-[40px] sm:pt-[70px] lg:pt-[117px] flex flex-col justify-start items-start">
           {/* Header Title + Description: max-w-[1140px] */}
           <WorkSectionHeader
             title={project.aspirationSection.title}
@@ -439,7 +456,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* GD Car Museum Custom Showcase Section */}
       {project.carMuseumSection && (
-        <section className="w-full max-w-[1720px] mx-auto pt-[40px] sm:pt-[70px] lg:pt-[100px] pb-[60px] sm:pb-[90px] lg:pb-[140px] flex flex-col justify-start items-start">
+        <section className="w-full max-w-[1720px] mx-auto pt-[40px] sm:pt-[70px] lg:pt-[100px] flex flex-col justify-start items-start">
           {(project.carMuseumSection.section1Title ||
             project.carMuseumSection.section1Description) && (
             <WorkSectionHeader
@@ -521,7 +538,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Abode Custom Showcase Section (Exact layout provided by user) */}
       {project.abodeSection && (
-        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-16 sm:gap-24 lg:gap-36 pb-[80px] sm:pb-[140px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-16 sm:gap-24 lg:gap-36">
           {/* Block 1: A narrative grounded in living. */}
           <div className="self-stretch flex flex-col justify-start items-start">
             <WorkSectionHeader
@@ -573,7 +590,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Vanguard Custom Showcase Section */}
       {project.vanguardSection && (
-        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-16 sm:gap-20 lg:gap-28 pb-[80px] sm:pb-[140px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start gap-16 sm:gap-20 lg:gap-28">
           {/* Section 1 */}
           <div className="self-stretch flex flex-col justify-start items-start">
             {(project.vanguardSection.section1.title ||
@@ -706,7 +723,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Mango Custom Showcase Section */}
       {project.mangoSection && (
-        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start pb-[80px] sm:pb-[140px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col justify-start items-start">
           {(project.mangoSection.section1Title ||
             project.mangoSection.section1Description) && (
             <WorkSectionHeader
@@ -930,7 +947,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* SNQS Custom Showcase Section */}
       {project.snqsSection && (
-        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[80px] lg:pb-[96px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
           {/* Subsection 1: The product as a starting point. */}
           <div className="w-full flex flex-col items-start">
             <WorkSectionHeader
@@ -1024,7 +1041,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Suguna Custom Showcase Section */}
       {project.sugunaSection && (
-        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[80px] lg:pb-[100px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
           {/* Subsection 1: A coherent digital expression. */}
           <div className="w-full flex flex-col items-start">
             <WorkSectionHeader
@@ -1066,7 +1083,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Sankara Custom Showcase Section */}
       {project.sankaraSection && (
-        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[80px] lg:pb-[100px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
           {/* Subsection 1: The person behind the programme. */}
           <div className="w-full flex flex-col items-start">
             <WorkSectionHeader
@@ -1186,7 +1203,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Pallikoodam Pathways Custom Showcase Section */}
       {project.pallikoodamSection && (
-        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[70px] lg:pb-[80px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
           {/* Subsection 1: A pathway rather than a prescription. */}
           <div className="w-full flex flex-col items-start">
             <WorkSectionHeader
@@ -1295,7 +1312,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
       {/* Luxe Custom Showcase Section */}
       {project.luxeSection && (
-        <section className="w-full max-w-[1720px] mx-auto pb-[56px] sm:pb-[70px] lg:pb-[80px] flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
+        <section className="w-full max-w-[1720px] mx-auto flex flex-col items-start gap-[64px] sm:gap-[88px] lg:gap-[120px]">
           {/* Subsection 1: A residential story told through detail. */}
           <div className="w-full flex flex-col items-start">
             <WorkSectionHeader
@@ -1403,6 +1420,9 @@ export default async function WorkDetailPage({ params }: PageProps) {
         bannerHeading={project.learningsCTA?.bannerHeading}
         ctaText={project.learningsCTA?.ctaText}
         ctaHref={project.learningsCTA?.ctaHref}
+        topSpacingClassName={
+          hasShowcaseSection ? undefined : "pt-[8px] sm:pt-[16px] lg:pt-[24px]"
+        }
       />
 
       {/* More Works Reusable Gallery Section */}

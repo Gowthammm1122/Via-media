@@ -448,6 +448,7 @@ export default function Home() {
         bannerHeading="Let’s build what makes it clear."
         ctaText="Start a conversation"
         ctaHref="mailto:admin@viamedia.in"
+        topSpacingClassName="pt-0"
       />
     </div>
   );
