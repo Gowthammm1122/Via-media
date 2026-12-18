@@ -5,8 +5,27 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const suisseIntl = localFont({
-  src: "../fonts/SuisseIntl-Book.otf",
+  src: [
+    {
+      path: "../fonts/SuisseIntlTrial-Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/SuisseIntlTrial-Medium.otf",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-suisse",
+  display: "swap",
+});
+
+const suisseBook = localFont({
+  src: "../fonts/SuisseIntl-Book.otf",
+  weight: "400",
+  style: "normal",
+  variable: "--font-suisse-book",
   display: "swap",
 });
 
@@ -21,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${suisseIntl.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${suisseIntl.variable} ${suisseBook.variable} h-full antialiased`}>
       <body
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-white text-zinc-900 font-sans selection:bg-zinc-900 selection:text-white"

@@ -20,17 +20,16 @@ export default function Navbar() {
       <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-[100px] h-28 flex items-center justify-between">
         
         {/* Left Side: Logo + Navigation Links */}
-        <div className="flex items-center gap-12 lg:gap-20">
+        <div className="flex items-center gap-10 lg:gap-[83px]">
           {/* Logo */}
-          <Link href="/" className="inline-flex items-center" aria-label="VIAMEDIA Home">
+          <Link href="/" className="inline-flex items-center shrink-0" aria-label="VIAMEDIA Home">
             <Image
-              src="/logo/VIAMEDIA.svg"
-              alt="VIAMEDIA"
-              width={144}
-              height={21}
+              src="/logo/viamedia.svg"
+              alt="VIAMEDIA — strategy + design"
+              width={140}
+              height={34}
               priority
-              style={{ width: "auto", height: "auto" }}
-              className="h-5 object-contain"
+              className="h-8 w-auto object-contain"
             />
           </Link>
 
@@ -40,7 +39,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-black text-base lg:text-lg font-normal hover:text-zinc-600 transition-colors font-sans"
+                className="text-black text-base lg:text-lg font-normal hover:text-[#0022FF] transition-colors font-sans"
               >
                 {link.label}
               </Link>
@@ -52,7 +51,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center gap-2 bg-black text-white px-7 py-3.5 rounded-full text-base lg:text-lg font-normal hover:bg-zinc-800 transition-all active:scale-[0.98]"
+            className="group inline-flex items-center justify-center gap-2 bg-[#0022FF] hover:bg-[#001CE0] text-white h-14 min-w-[196px] px-8 rounded-[100px] text-lg lg:text-xl font-normal transition-all active:scale-[0.98]"
           >
             <span>Lets Talk</span>
             <svg
@@ -61,6 +60,7 @@ export default function Navbar() {
               viewBox="0 0 24 24"
               stroke="currentColor"
               strokeWidth={2}
+              aria-hidden="true"
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
             </svg>
@@ -105,10 +105,10 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-2 w-full bg-black text-white px-6 py-3.5 rounded-full text-base font-medium hover:bg-zinc-800 transition-colors"
+              className="inline-flex items-center justify-center gap-2 w-full bg-[#0022FF] hover:bg-[#001CE0] text-white h-12 px-6 rounded-[100px] text-base font-normal transition-colors"
             >
               <span>Lets Talk</span>
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
               </svg>
             </Link>
