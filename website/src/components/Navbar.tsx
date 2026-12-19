@@ -24,11 +24,12 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="inline-flex items-center shrink-0" aria-label="VIAMEDIA Home">
             <Image
-              src="/logo/viamedia.svg"
+              src="/logo/VIAMEDIA.svg"
               alt="VIAMEDIA — strategy + design"
               width={140}
               height={34}
               priority
+              unoptimized
               className="h-8 w-auto object-contain"
             />
           </Link>
